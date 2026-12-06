@@ -4,24 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>干宜恩 Claire Gan (C)｜個人數位名片</title>
-  <meta name="description" content="干宜恩 Claire Gan（C）｜國立臺灣師範大學東亞學系・輔修華語文教學系｜跨文化溝通、專案協調、數據視覺化與流程整合" />
+  <meta name="description" content="干宜恩 Claire Gan（C）｜國立臺灣師範大學東亞學系・輔修華語文教學系｜專案協調、跨文化溝通與數據視覺化" />
   <meta property="og:title" content="干宜恩 Claire Gan (C)｜個人數位名片" />
-  <meta property="og:description" content="把複雜的資訊說成好懂的故事，用有條理的溝通串聯每一次協作。" />
+  <meta property="og:description" content="把複雜的資訊整理成好懂的語言，用有條理的協作讓團隊想法穩定落地。" />
   <meta property="og:type" content="website" />
   <style>
     :root {
       --navy: #1c1f33;
       --navy-deep: #131524;
       --gold: #c8a464;
-      --gold-soft: rgba(200, 164, 100, 0.25);
+      --gold-soft: rgba(200, 164, 100, 0.28);
       --ivory: #f7f5f0;
       --bg: #ece9e1;
       --surface: #ffffff;
       --ink: #222536;
-      --muted: #5c6074;
+      --muted: #5d6175;
       --border: rgba(28, 31, 51, 0.1);
-      --card-w: 90mm;
-      --card-h: 54mm;
     }
 
     * {
@@ -30,85 +28,93 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 960px;
+    .page {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 20px 16px 64px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 18px;
     }
 
-    /* 頂部操作列 */
+    /* 頂部浮動工具列 */
     .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      padding: 12px 18px;
-      border-radius: 14px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
+      box-shadow: 0 8px 24px -12px rgba(19, 21, 36, 0.18);
     }
 
     .brand-mark {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      gap: 9px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--navy);
-      letter-spacing: 0.06em;
+      padding-left: 4px;
     }
 
     .brand-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       background: var(--navy);
       color: var(--gold);
       display: grid;
       place-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .actions {
+    .top-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--navy);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.18s ease;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      text-decoration: none;
+      gap: 5px;
     }
 
     .btn:hover {
+      background: #f4f1ea;
       border-color: var(--navy);
-      background: #f4f2ec;
     }
 
     .btn-primary {
@@ -121,132 +127,74 @@
       background: #2b304d;
     }
 
-    .btn-gold {
-      background: rgba(200, 164, 100, 0.16);
-      border-color: rgba(200, 164, 100, 0.45);
-      color: #5b451c;
-    }
-
-    .btn-gold:hover {
-      background: rgba(200, 164, 100, 0.28);
-      border-color: var(--gold);
-    }
-
-    /* 名片主視覺區 */
-    .cards-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .card-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .side-label {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      padding-left: 4px;
-    }
-
-    .card {
-      width: 100%;
-      min-height: 274px;
-      border-radius: 14px;
+    /* 第一段：Hero 主名片 */
+    .hero-card {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #f4f2ec;
+      border-radius: 20px;
+      padding: 30px 26px 26px;
       position: relative;
       overflow: hidden;
-      box-shadow:
-        0 18px 36px -14px rgba(19, 21, 36, 0.28),
-        0 4px 12px rgba(19, 21, 36, 0.08);
+      box-shadow: 0 22px 44px -18px rgba(19, 21, 36, 0.42);
     }
 
-    .card-front {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #f4f2ec;
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .front-bg-mark {
+    .hero-bg-mark {
       position: absolute;
-      right: -28px;
-      top: -22px;
-      width: 210px;
-      height: 210px;
-      opacity: 0.14;
+      right: -38px;
+      top: -32px;
+      width: 230px;
+      height: 230px;
+      opacity: 0.12;
       pointer-events: none;
     }
 
-    .front-top {
+    .hero-header {
+      position: relative;
+      z-index: 1;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
+      gap: 18px;
     }
 
-    .brand-tag {
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      text-transform: uppercase;
-      font-weight: 500;
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+      background: #252942;
     }
 
-    .school-pill {
-      font-size: 10.5px;
-      color: #d6d8e4;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
+    .hero-identity {
+      min-width: 0;
     }
 
-    .front-main {
-      position: relative;
-      z-index: 1;
-      margin: 16px 0;
-    }
-
-    .name-row {
+    .name-line {
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .name-zh {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       color: #fff;
     }
 
     .name-en {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--gold);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .name-nick {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--gold);
       padding: 1px 8px;
@@ -254,326 +202,303 @@
       border-radius: 999px;
     }
 
-    .role-title {
-      margin-top: 8px;
-      font-size: 13px;
-      color: #dcdde8;
+    .hero-school {
+      font-size: 12.5px;
+      color: #cfd2e2;
+      margin-top: 3px;
+    }
+
+    .hero-role {
+      font-size: 13.5px;
+      color: #f3ead4;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .hero-tagline {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(200, 164, 100, 0.24);
+      font-size: 14px;
+      color: #ece6d5;
+      line-height: 1.7;
+    }
+
+    .hero-links {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-decoration: none;
+      color: #f4f2ec;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.18s ease;
+    }
+
+    .hero-pill:hover {
+      background: rgba(200, 164, 100, 0.22);
+      border-color: var(--gold);
+    }
+
+    .hero-pill.gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-pill.gold:hover {
+      background: #d7b577;
+    }
+
+    /* 通用段落卡片 */
+    .card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px -16px rgba(19, 21, 36, 0.14);
+    }
+
+    .card-section.ivory {
+      background: var(--ivory);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .sec-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy);
       letter-spacing: 0.04em;
     }
 
-    .front-bottom {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid rgba(200, 164, 100, 0.25);
-      padding-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-    }
-
-    .tagline {
-      font-size: 12px;
-      line-height: 1.55;
-      color: #e6e0ce;
-    }
-
-    .accent-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-      margin-bottom: 5px;
-    }
-
-    /* 背面名片 */
-    .card-back {
-      background: var(--ivory);
-      color: var(--ink);
-      padding: 23px 26px 21px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 11px;
-      border: 1px solid var(--border);
-    }
-
-    .card-back::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 5px;
-      background: linear-gradient(180deg, var(--navy) 0%, var(--gold) 100%);
-    }
-
-    .back-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 7px;
-    }
-
-    .back-header-title {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--navy);
-    }
-
-    .back-header-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .pillars {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .pillar-item {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
-      font-size: 11.5px;
-      line-height: 1.45;
-    }
-
-    .pillar-key {
-      font-weight: 600;
-      color: var(--navy);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .pillar-desc {
-      color: #46495c;
-    }
-
-    .tags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-size: 10.5px;
-      color: var(--navy);
-      background: rgba(28, 31, 51, 0.06);
-      padding: 2px 8px;
-      border-radius: 5px;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      border-top: 1px solid var(--border);
-      padding-top: 9px;
+    .sec-sub {
       font-size: 11px;
-      color: var(--muted);
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .contact-item a {
-      color: var(--navy);
-      text-decoration: none;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .contact-item a:hover {
-      text-decoration: underline;
-    }
-
-    .contact-label {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 10.5px;
-      width: 14px;
-      flex-shrink: 0;
-    }
-
-    /* 延伸介紹區 */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 6px 20px -12px rgba(19, 21, 36, 0.14);
-    }
-
-    .col-7 { grid-column: span 7; }
-    .col-5 { grid-column: span 5; }
-    .col-6 { grid-column: span 6; }
-    .col-12 { grid-column: span 12; }
-
-    .panel-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--navy);
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .panel-title span.en-sub {
-      font-size: 10.5px;
-      font-weight: 500;
       color: var(--muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .about-text {
-      font-size: 13.5px;
-      color: #3a3d4f;
-      line-height: 1.75;
+    .about-copy {
+      font-size: 14px;
+      color: #383b4d;
+      line-height: 1.78;
     }
 
-    .highlight-stats {
+    .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
-    .stat-box {
-      background: #f7f5f0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      border: 1px solid rgba(28, 31, 51, 0.06);
+    .stat {
+      background: var(--ivory);
+      border: 1px solid rgba(28, 31, 51, 0.07);
+      border-radius: 12px;
+      padding: 11px 12px;
     }
 
-    .stat-num {
+    .stat-val {
       font-size: 16px;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: 0.02em;
     }
 
-    .stat-label {
-      font-size: 11px;
+    .stat-lbl {
+      font-size: 11.5px;
       color: var(--muted);
       margin-top: 2px;
     }
 
+    /* 團隊合照區塊 */
+    .photo-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .photo-caption {
+      padding: 14px 22px 16px;
+      background: var(--ivory);
+      border-top: 1px solid var(--border);
+    }
+
+    .photo-caption strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .photo-caption span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 三大專長條列 */
+    .strength-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .strength-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--ivory);
+      border-left: 3px solid var(--gold);
+    }
+
+    .strength-item strong {
+      font-size: 13px;
+      color: var(--navy);
+      white-space: nowrap;
+      min-width: 96px;
+    }
+
+    .strength-item p {
+      font-size: 13px;
+      color: #46495c;
+      line-height: 1.55;
+    }
+
+    /* 下拉式展開經歷（Accordion） */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fcfbf9;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .acc-item[open] {
+      border-color: rgba(200, 164, 100, 0.6);
+      background: #fff;
+    }
+
+    .acc-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .acc-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .acc-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .acc-year {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 72px;
+    }
+
+    .acc-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .acc-chevron {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .acc-item[open] .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--navy);
+    }
+
+    .acc-body {
+      padding: 0 16px 14px 100px;
+      font-size: 13px;
+      color: #4c5064;
+      line-height: 1.65;
+    }
+
+    /* 工具與標籤 */
     .chip-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
     }
 
     .chip {
       font-size: 12px;
       padding: 5px 11px;
       border-radius: 8px;
-      background: #f4f2ec;
+      background: var(--ivory);
       color: var(--navy);
       border: 1px solid rgba(28, 31, 51, 0.08);
       font-weight: 500;
     }
 
-    .chip.highlight {
+    .chip.gold {
       background: rgba(200, 164, 100, 0.16);
-      border-color: rgba(200, 164, 100, 0.4);
+      border-color: rgba(200, 164, 100, 0.42);
       color: #5b451c;
-    }
-
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 12px;
-      align-items: baseline;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(28, 31, 51, 0.08);
-    }
-
-    .exp-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .exp-year {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-    }
-
-    .exp-body h3 {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .exp-body p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .portfolio-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(28, 31, 51, 0.04) 0%, rgba(200, 164, 100, 0.1) 100%);
-      border: 1px solid rgba(200, 164, 100, 0.3);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .portfolio-info strong {
-      display: block;
-      font-size: 12.5px;
-      color: var(--navy);
-    }
-
-    .portfolio-info span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .offduty-note {
-      font-size: 12.5px;
-      color: #46495c;
-      line-height: 1.7;
     }
 
     .footer {
       text-align: center;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
-      padding-top: 6px;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
     .toast {
@@ -598,29 +523,27 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 760px) {
-      .col-7, .col-5, .col-6 {
-        grid-column: span 12;
+    @media (max-width: 560px) {
+      .hero-card {
+        padding: 24px 20px;
       }
-      .highlight-stats {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .card-front, .card-back {
-        padding: 20px 18px;
-      }
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .pillar-item {
+      .hero-header {
         flex-direction: column;
-        gap: 2px;
+        align-items: flex-start;
+        gap: 14px;
       }
-      .exp-item {
+      .stats-row {
         grid-template-columns: 1fr;
-        gap: 2px;
+      }
+      .strength-item {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .acc-body {
+        padding: 0 16px 14px 16px;
+      }
+      .brand-text {
+        display: none;
       }
     }
 
@@ -628,345 +551,307 @@
       body {
         background: #fff;
       }
-      .topbar, .bento-grid, .footer, .side-label, .toast {
+      .topbar, .photo-card, .footer, .toast {
         display: none;
       }
-      .container {
+      .page {
         padding: 0;
+        gap: 12px;
       }
-      .cards-grid {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10mm;
-      }
-      .card {
-        width: var(--card-w);
-        height: var(--card-h);
-        min-height: var(--card-h);
+      .hero-card, .card-section {
         box-shadow: none;
-        border: 0.2mm solid #d8d5cc;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        page-break-inside: avoid;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 頂部功能列 -->
-    <header class="topbar">
+  <main class="page">
+    <!-- 頂部浮動列 -->
+    <nav class="topbar">
       <div class="brand-mark">
         <span class="brand-badge">C</span>
-        <span data-i18n="topBrand">干宜恩 Claire Gan｜數位名片</span>
+        <span class="brand-text" data-i18n="topBrand">干宜恩 Claire Gan</span>
       </div>
-      <div class="actions">
-        <a class="btn btn-gold" href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="btnPortfolio">查看個人作品集</a>
-        <button class="btn" id="langToggle" type="button" onclick="toggleLang()">EN / 中文</button>
-        <button class="btn btn-primary" type="button" onclick="shareCard()" data-i18n="btnShare">分享名片連結</button>
-        <button class="btn" type="button" onclick="window.print()" data-i18n="btnPrint">列印 / PDF</button>
+      <div class="top-actions">
+        <button class="btn" type="button" onclick="toggleLang()">EN / 中文</button>
+        <button class="btn btn-primary" type="button" onclick="shareCard()" data-i18n="btnShare">分享名片</button>
+        <button class="btn" type="button" onclick="window.print()" data-i18n="btnPrint">列印</button>
       </div>
-    </header>
+    </nav>
 
-    <!-- 雙面實體比例名片 -->
-    <section class="cards-section">
-      <div class="cards-grid">
-        <!-- 正面 -->
-        <div class="card-box">
-          <div class="side-label">Front · 正面</div>
-          <div class="card card-front">
-            <svg class="front-bg-mark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="100,14 174,57 174,143 100,186 26,143 26,57" stroke="#C8A464" stroke-width="1.2"/>
-              <polygon points="100,38 153,69 153,131 100,162 47,131 47,69" stroke="#C8A464" stroke-width="1"/>
-              <polygon points="100,62 132,81 132,119 100,138 68,119 68,81" stroke="#C8A464" stroke-width="0.9"/>
-              <line x1="100" y1="14" x2="100" y2="186" stroke="#C8A464" stroke-width="0.7"/>
-              <line x1="26" y1="57" x2="174" y2="143" stroke="#C8A464" stroke-width="0.7"/>
-              <line x1="174" y1="57" x2="26" y2="143" stroke="#C8A464" stroke-width="0.7"/>
-            </svg>
+    <!-- 1. 名片主視覺（含 104 個人照） -->
+    <section class="hero-card">
+      <svg class="hero-bg-mark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="100,14 174,57 174,143 100,186 26,143 26,57" stroke="#C8A464" stroke-width="1.2"/>
+        <polygon points="100,38 153,69 153,131 100,162 47,131 47,69" stroke="#C8A464" stroke-width="1"/>
+        <polygon points="100,62 132,81 132,119 100,138 68,119 68,81" stroke="#C8A464" stroke-width="0.9"/>
+      </svg>
 
-            <div class="front-top">
-              <span class="brand-tag">PROJECT · CROSS-CULTURAL · DATA</span>
-              <span class="school-pill" data-i18n="schoolPill">NTNU 東亞學系｜輔修華語教學</span>
-            </div>
-
-            <div class="front-main">
-              <div class="name-row">
-                <span class="name-zh">干宜恩</span>
-                <span class="name-en">Claire Gan</span>
-                <span class="name-nick">C</span>
-              </div>
-              <div class="role-title" data-i18n="roleTitle">專案協調與跨文化轉譯｜數據視覺化・活動統籌</div>
-            </div>
-
-            <div class="front-bottom">
-              <div class="tagline" data-i18n="tagline">
-                把複雜的資訊整理成好懂的語言，用有條理的協作讓團隊想法穩定落地。
-              </div>
-              <div class="accent-dot"></div>
-            </div>
+      <div class="hero-header">
+        <img class="avatar" src="assets/profile.jpg" alt="干宜恩 Claire Gan 個人照片" />
+        <div class="hero-identity">
+          <div class="name-line">
+            <h1 class="name-zh">干宜恩</h1>
+            <span class="name-en">Claire Gan</span>
+            <span class="name-nick">C</span>
           </div>
+          <div class="hero-school" data-i18n="schoolPill">國立臺灣師範大學 東亞學系・輔修華語文教學系</div>
+          <div class="hero-role" data-i18n="roleTitle">專案協調與跨文化轉譯｜數據視覺化・活動統籌</div>
         </div>
+      </div>
 
-        <!-- 背面 -->
-        <div class="card-box">
-          <div class="side-label">Back · 背面</div>
-          <div class="card card-back">
-            <div class="back-header">
-              <span class="back-header-title" data-i18n="backTitle">核心專長與協作優勢</span>
-              <span class="back-header-sub">Claire / 干宜恩</span>
-            </div>
+      <p class="hero-tagline" data-i18n="tagline">
+        把複雜的資訊整理成好懂的語言，用有條理的協作讓團隊想法穩定落地。
+      </p>
 
-            <div class="pillars">
-              <div class="pillar-item">
-                <span class="pillar-key" data-i18n="p1Key">專案協調統籌</span>
-                <span class="pillar-desc" data-i18n="p1Desc">具校／系級活動總籌與約 64 人團隊協調經驗，掌握細流、進度與現場應變</span>
-              </div>
-              <div class="pillar-item">
-                <span class="pillar-key" data-i18n="p2Key">資訊簡報轉譯</span>
-                <span class="pillar-desc" data-i18n="p2Desc">結合 Tableau、SPSS、Canva 與 AI 工具，將數據與教材梳理為直覺視覺敘事</span>
-              </div>
-              <div class="pillar-item">
-                <span class="pillar-key" data-i18n="p3Key">跨文化溝通力</span>
-                <span class="pillar-desc" data-i18n="p3Desc">美國交換、英國格拉斯哥大學永續領導計畫與加拿大搭僑交流實戰</span>
-              </div>
-            </div>
+      <div class="hero-links">
+        <a class="hero-pill gold" href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="btnPortfolio">查看個人作品集 ↗</a>
+        <a class="hero-pill" href="mailto:clairegan9402@gmail.com">clairegan9402@gmail.com</a>
+        <a class="hero-pill" href="https://github.com/clairegan9402-sudo" target="_blank" rel="noopener">GitHub</a>
+        <span class="hero-pill">Taipei, Taiwan</span>
+      </div>
+    </section>
 
-            <div class="tags-row">
-              <span class="tag">#專案整合管理</span>
-              <span class="tag">#活動規劃與執行</span>
-              <span class="tag">#簡報視覺與數據</span>
-              <span class="tag">#華語教學設計</span>
-            </div>
+    <!-- 2. 關於我與關鍵實績 -->
+    <section class="card-section">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="aboutTitle">關於我</h2>
+        <span class="sec-sub">About Me</span>
+      </div>
+      <p class="about-copy" data-i18n="aboutBody">
+        您好，我是干宜恩（Claire，也可以叫我 C），目前就讀於國立臺灣師範大學東亞學系三年級、輔修華語文教學系。一路從跨文化交流、活動總籌做到華語與全科教學，我最擅長在團隊裡當「轉譯與整合的橋樑」——把繁雜的資料與需求整理清楚，讓不同背景的夥伴都能順利對話、一起把事情做好。
+      </p>
 
-            <div class="contact-grid">
-              <div class="contact-item">
-                <span class="contact-label">E</span>
-                <a href="mailto:clairegan9402@gmail.com">clairegan9402@gmail.com</a>
-              </div>
-              <div class="contact-item">
-                <span class="contact-label">P</span>
-                <a href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="linkPortfolio">Canva 個人作品集</a>
-              </div>
-              <div class="contact-item">
-                <span class="contact-label">G</span>
-                <a href="https://github.com/clairegan9402-sudo" target="_blank" rel="noopener">github.com/clairegan9402-sudo</a>
-              </div>
-              <div class="contact-item">
-                <span class="contact-label">L</span>
-                <span>Taipei, Taiwan</span>
-              </div>
-            </div>
-          </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-val" data-i18n="stat1Num">約 64 人</div>
+          <div class="stat-lbl" data-i18n="stat1Lbl">活動總籌協調規模</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">TOEIC 880</div>
+          <div class="stat-lbl" data-i18n="stat2Lbl">英文精通・海外交流</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" data-i18n="stat3Num">1–2 年</div>
+          <div class="stat-lbl" data-i18n="stat3Lbl">華語教學與教材設計</div>
         </div>
       </div>
     </section>
 
-    <!-- 個人脈絡與經歷亮點 -->
-    <section class="bento-grid">
-      <div class="panel col-7">
-        <div class="panel-title">
-          <span data-i18n="aboutTitle">關於我與協作定位</span>
-          <span class="en-sub">Profile &amp; Strengths</span>
-        </div>
-        <p class="about-text" data-i18n="aboutBody">
-          我是干宜恩（Claire，也常簡稱 C），目前就讀於國立臺灣師範大學東亞學系大三，輔修華語文教學系。具備跨文化交流、大型活動統籌、組織行政與教學教材設計經驗，期待將人文與區域研究背景延伸至專案管理與產業實務，站在不同對象的角度思考，把資訊整理成清楚、實際可用的內容。
-        </p>
+    <!-- 3. 104 履歷團隊合照實景 -->
+    <section class="card-section photo-card">
+      <img src="assets/team.jpg" alt="NTNU 國際文化節團隊合影" />
+      <div class="photo-caption">
+        <strong data-i18n="photoTitle">NTNU 國際文化節團隊現場｜專案協調與執行</strong>
+        <span data-i18n="photoDesc">擔任師大國際青年服務隊副隊長暨文化節攤位組總籌，與約 64 位工作人員一同完成活動籌備與現場推進。</span>
+      </div>
+    </section>
 
-        <div class="highlight-stats">
-          <div class="stat-box">
-            <div class="stat-num" data-i18n="stat1Num">約 64 人</div>
-            <div class="stat-label" data-i18n="stat1Lbl">校／系級活動總籌協調規模</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">TOEIC 880</div>
-            <div class="stat-label" data-i18n="stat2Lbl">英文聽說讀寫精通・海外交流</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" data-i18n="stat3Num">1–2 年</div>
-            <div class="stat-label" data-i18n="stat3Lbl">華語與全科教學・教材設計</div>
-          </div>
+    <!-- 4. 核心專長 -->
+    <section class="card-section">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="strengthTitle">我能為團隊帶來的價值</h2>
+        <span class="sec-sub">Core Strengths</span>
+      </div>
+      <div class="strength-list">
+        <div class="strength-item">
+          <strong data-i18n="p1Key">專案協調統籌</strong>
+          <p data-i18n="p1Desc">具校／系級大型活動總籌與行政秘書經驗，熟悉細流安排、分工追蹤與現場突發應變。</p>
         </div>
-
-        <div class="portfolio-box">
-          <div class="portfolio-info">
-            <strong data-i18n="pfTitle">個人視覺作品集（Canva）</strong>
-            <span data-i18n="pfSub">收錄專案企劃、視覺簡報與設計整合實作</span>
-          </div>
-          <a class="btn btn-primary" href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="pfBtn">開啟作品集 ↗</a>
+        <div class="strength-item">
+          <strong data-i18n="p2Key">資訊與數據轉譯</strong>
+          <p data-i18n="p2Desc">結合 Tableau、SPSS、Canva 與 AI 工具，將量化資料或教學內容轉化為直覺好懂的簡報與圖表。</p>
+        </div>
+        <div class="strength-item">
+          <strong data-i18n="p3Key">跨文化溝通力</strong>
+          <p data-i18n="p3Desc">具備美國交換一年、英國格拉斯哥大學永續領導計畫與加拿大搭僑計畫實戰，能自在與跨國團隊協作。</p>
         </div>
       </div>
+    </section>
 
-      <div class="panel col-5">
-        <div class="panel-title">
-          <span data-i18n="toolsTitle">專長工具與語言能力</span>
-          <span class="en-sub">Toolkit &amp; Languages</span>
-        </div>
-        <div class="chip-group">
-          <span class="chip highlight">PowerPoint / Canva</span>
-          <span class="chip highlight">專案時間與進度控管</span>
-          <span class="chip highlight">活動企劃與現場應變</span>
-          <span class="chip">Tableau Public</span>
-          <span class="chip">SPSS / GeoDa / Excel</span>
-          <span class="chip">AI 工作流與簡報梳理</span>
-          <span class="chip">華語教材設計與教學</span>
-          <span class="chip">English（精通 / TOEIC 880）</span>
-          <span class="chip">Español・日本語（進修中）</span>
-        </div>
+    <!-- 5. 下拉式展開經歷（點擊即可展開細節） -->
+    <section class="card-section">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="expTitle">代表經歷（點擊展開細節）</h2>
+        <span class="sec-sub">Experiences</span>
       </div>
+      <div class="accordion">
+        <details class="acc-item" open>
+          <summary>
+            <div class="acc-head">
+              <span class="acc-year">2026</span>
+              <span class="acc-title" data-i18n="e1Title">英國格拉斯哥大學｜永續發展領導計畫</span>
+            </div>
+            <span class="acc-chevron">▾</span>
+          </summary>
+          <div class="acc-body" data-i18n="e1Desc">
+            代表臺師大赴英參與永續發展領導營隊，與來自不同文化背景的學員共同討論國際議題、發想解方並完成英文企劃書。
+          </div>
+        </details>
 
-      <div class="panel col-7">
-        <div class="panel-title">
-          <span data-i18n="expTitle">領導、專案與國際交流經歷</span>
-          <span class="en-sub">Experiences</span>
-        </div>
-        <div class="exp-list">
-          <div class="exp-item">
-            <div class="exp-year">2026</div>
-            <div class="exp-body">
-              <h3 data-i18n="e1Title">英國格拉斯哥大學｜永續發展領導計畫</h3>
-              <p data-i18n="e1Desc">代表臺師大赴英參與營隊，與不同文化背景學員討論國際議題、發想解方並完成企劃書。</p>
+        <details class="acc-item">
+          <summary>
+            <div class="acc-head">
+              <span class="acc-year">2025/4 –</span>
+              <span class="acc-title" data-i18n="e2Title">華語文（外籍生／高中生）與國小全科家教</span>
             </div>
+            <span class="acc-chevron">▾</span>
+          </summary>
+          <div class="acc-body" data-i18n="e2Desc">
+            依學生語言程度與學習需求擬訂教學計畫，透過情境對話、互動練習與自製教材引導學習，也培養站在不同對象角度思考與表達的能力。
           </div>
-          <div class="exp-item">
-            <div class="exp-year">2025/4 –</div>
-            <div class="exp-body">
-              <h3 data-i18n="e2Title">華語文（外籍生／高中生）與國小全科家教</h3>
-              <p data-i18n="e2Desc">依學生程度擬訂教學計畫、設計教材與情境對話教具，培養學習習慣與跨文化表達力。</p>
+        </details>
+
+        <details class="acc-item">
+          <summary>
+            <div class="acc-head">
+              <span class="acc-year">2024 –</span>
+              <span class="acc-title" data-i18n="e3Title">NTNU 國際青年服務隊副隊長｜東亞系學會秘書</span>
             </div>
+            <span class="acc-chevron">▾</span>
+          </summary>
+          <div class="acc-body" data-i18n="e3Desc">
+            擔任國際文化節攤位組總籌（協調約 64 名工作人員），並參與社團與系學會之組織行政、活動紀錄、招募及資料管理。
           </div>
-          <div class="exp-item">
-            <div class="exp-year">2024 –</div>
-            <div class="exp-body">
-              <h3 data-i18n="e3Title">NTNU 國際青年服務隊副隊長｜東亞學系學會秘書</h3>
-              <p data-i18n="e3Desc">擔任國際文化節攤位組總籌（協調約 64 名工作人員），並負責組織行政、活動紀錄、招募與資料管理。</p>
+        </details>
+
+        <details class="acc-item">
+          <summary>
+            <div class="acc-head">
+              <span class="acc-year">2025</span>
+              <span class="acc-title" data-i18n="e4Title">僑務委員會「臺灣青年海外搭僑計畫」（加拿大溫哥華）</span>
             </div>
+            <span class="acc-chevron">▾</span>
+          </summary>
+          <div class="acc-body" data-i18n="e4Desc">
+            參與加拿大溫哥華組交流，深入了解台加雙邊經貿與僑界運作，拓展跨文化公共事務視野。
           </div>
-          <div class="exp-item">
-            <div class="exp-year">2025</div>
-            <div class="exp-body">
-              <h3 data-i18n="e4Title">僑務委員會「臺灣青年海外搭僑計畫」（加拿大溫哥華組）</h3>
-              <p data-i18n="e4Desc">深入台加雙邊經貿與海外僑界交流，拓展國際視野與跨團隊協作經驗。</p>
+        </details>
+
+        <details class="acc-item">
+          <summary>
+            <div class="acc-head">
+              <span class="acc-year">2020 – 2024</span>
+              <span class="acc-title" data-i18n="e5Title">美國交換學生（1年）、西班牙自助旅行 &amp; 社科量化分析</span>
             </div>
+            <span class="acc-chevron">▾</span>
+          </summary>
+          <div class="acc-body" data-i18n="e5Desc">
+            高中赴美交換一年並自主存錢完成西班牙自助旅行，培養獨立解決問題的能力；大學期間也使用 SPSS、Tableau 與 GeoDa 進行社會科學與地緣資料視覺化。
           </div>
-          <div class="exp-item">
-            <div class="exp-year">2020 – 2024</div>
-            <div class="exp-body">
-              <h3 data-i18n="e5Title">美國交換學生（1年）、西班牙自助規劃 &amp; 社科量化分析</h3>
-              <p data-i18n="e5Desc">獨立適應海外環境並參與 MUN、童軍交流；大學期間亦運用 SPSS、Tableau 與 GeoDa 進行社科與地緣資料視覺化。</p>
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
+    </section>
 
-      <div class="panel col-5">
-        <div class="panel-title">
-          <span data-i18n="offTitle">工作之外的我</span>
-          <span class="en-sub">Off-Duty</span>
-        </div>
-        <p class="offduty-note" data-i18n="offBody">
-          在課業、專案與教學之外，我喜歡唱歌（曾參與合唱團與校園演出）、看音樂劇（特別喜歡《Hamilton》），也很享受和家人朋友看恐怖片。平常對不同文化與語言充滿好奇，曾自主存錢完成西班牙自助旅行，也是個標準的「貓派」。歡迎任何跨領域或國際交流的討論！
-        </p>
-        <div class="chip-group" style="margin-top: 14px;">
-          <span class="chip">音樂劇《Hamilton》</span>
-          <span class="chip">合唱與歌唱</span>
-          <span class="chip">西班牙自助旅行</span>
-          <span class="chip">恐怖電影同好</span>
-          <span class="chip">貓派</span>
-        </div>
+    <!-- 6. 常用工具與工作之外 -->
+    <section class="card-section ivory">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="toolsTitle">工具、語言與興趣</h2>
+        <span class="sec-sub">Toolkit &amp; Life</span>
+      </div>
+      <div class="chip-group">
+        <span class="chip gold">PowerPoint / Canva</span>
+        <span class="chip gold">活動企劃與進度控管</span>
+        <span class="chip">Tableau Public</span>
+        <span class="chip">SPSS / GeoDa / Excel</span>
+        <span class="chip">AI 工作流整理</span>
+        <span class="chip">中文（華語教學）</span>
+        <span class="chip">English（TOEIC 880）</span>
+        <span class="chip">Español・日本語（進修中）</span>
+        <span class="chip">音樂劇《Hamilton》</span>
+        <span class="chip">合唱與歌唱</span>
+        <span class="chip">恐怖電影同好</span>
+        <span class="chip">標準貓派</span>
       </div>
     </section>
 
     <footer class="footer">
-      Claire Gan (干宜恩) · Digital Name Card · clairegan9402@gmail.com
+      <button class="btn btn-primary" type="button" onclick="shareCard()" data-i18n="btnCopyFooter">複製這份名片網址分享</button>
+      <span>Claire Gan (干宜恩) · clairegan9402@gmail.com</span>
     </footer>
-  </div>
+  </main>
 
   <div class="toast" id="toast">已複製名片網址</div>
 
   <script>
     const i18n = {
       zh: {
-        topBrand: "干宜恩 Claire Gan｜數位名片",
-        btnPortfolio: "查看個人作品集",
-        btnShare: "分享名片連結",
-        btnPrint: "列印 / PDF",
-        schoolPill: "NTNU 東亞學系｜輔修華語教學",
+        topBrand: "干宜恩 Claire Gan",
+        btnShare: "分享名片",
+        btnPrint: "列印",
+        schoolPill: "國立臺灣師範大學 東亞學系・輔修華語文教學系",
         roleTitle: "專案協調與跨文化轉譯｜數據視覺化・活動統籌",
         tagline: "把複雜的資訊整理成好懂的語言，用有條理的協作讓團隊想法穩定落地。",
-        backTitle: "核心專長與協作優勢",
-        p1Key: "專案協調統籌",
-        p1Desc: "具校／系級活動總籌與約 64 人團隊協調經驗，掌握細流、進度與現場應變",
-        p2Key: "資訊簡報轉譯",
-        p2Desc: "結合 Tableau、SPSS、Canva 與 AI 工具，將數據與教材梳理為直覺視覺敘事",
-        p3Key: "跨文化溝通力",
-        p3Desc: "美國交換、英國格拉斯哥大學永續領導計畫與加拿大搭僑交流實戰",
-        linkPortfolio: "Canva 個人作品集",
-        aboutTitle: "關於我與協作定位",
-        aboutBody: "我是干宜恩（Claire，也常簡稱 C），目前就讀於國立臺灣師範大學東亞學系大三，輔修華語文教學系。具備跨文化交流、大型活動統籌、組織行政與教學教材設計經驗，期待將人文與區域研究背景延伸至專案管理與產業實務，站在不同對象的角度思考，把資訊整理成清楚、實際可用的內容。",
+        btnPortfolio: "查看個人作品集 ↗",
+        aboutTitle: "關於我",
+        aboutBody: "您好，我是干宜恩（Claire，也可以叫我 C），目前就讀於國立臺灣師範大學東亞學系三年級、輔修華語文教學系。一路從跨文化交流、活動總籌做到華語與全科教學，我最擅長在團隊裡當「轉譯與整合的橋樑」——把繁雜的資料與需求整理清楚，讓不同背景的夥伴都能順利對話、一起把事情做好。",
         stat1Num: "約 64 人",
-        stat1Lbl: "校／系級活動總籌協調規模",
-        stat2Lbl: "英文聽說讀寫精通・海外交流",
+        stat1Lbl: "活動總籌協調規模",
+        stat2Lbl: "英文精通・海外交流",
         stat3Num: "1–2 年",
-        stat3Lbl: "華語與全科教學・教材設計",
-        pfTitle: "個人視覺作品集（Canva）",
-        pfSub: "收錄專案企劃、視覺簡報與設計整合實作",
-        pfBtn: "開啟作品集 ↗",
-        toolsTitle: "專長工具與語言能力",
-        expTitle: "領導、專案與國際交流經歷",
+        stat3Lbl: "華語教學與教材設計",
+        photoTitle: "NTNU 國際文化節團隊現場｜專案協調與執行",
+        photoDesc: "擔任師大國際青年服務隊副隊長暨文化節攤位組總籌，與約 64 位工作人員一同完成活動籌備與現場推進。",
+        strengthTitle: "我能為團隊帶來的價值",
+        p1Key: "專案協調統籌",
+        p1Desc: "具校／系級大型活動總籌與行政秘書經驗，熟悉細流安排、分工追蹤與現場突發應變。",
+        p2Key: "資訊與數據轉譯",
+        p2Desc: "結合 Tableau、SPSS、Canva 與 AI 工具，將量化資料或教學內容轉化為直覺好懂的簡報與圖表。",
+        p3Key: "跨文化溝通力",
+        p3Desc: "具備美國交換一年、英國格拉斯哥大學永續領導計畫與加拿大搭僑計畫實戰，能自在與跨國團隊協作。",
+        expTitle: "代表經歷（點擊展開細節）",
         e1Title: "英國格拉斯哥大學｜永續發展領導計畫",
-        e1Desc: "代表臺師大赴英參與營隊，與不同文化背景學員討論國際議題、發想解方並完成企劃書。",
+        e1Desc: "代表臺師大赴英參與永續發展領導營隊，與來自不同文化背景的學員共同討論國際議題、發想解方並完成英文企劃書。",
         e2Title: "華語文（外籍生／高中生）與國小全科家教",
-        e2Desc: "依學生程度擬訂教學計畫、設計教材與情境對話教具，培養學習習慣與跨文化表達力。",
-        e3Title: "NTNU 國際青年服務隊副隊長｜東亞學系學會秘書",
-        e3Desc: "擔任國際文化節攤位組總籌（協調約 64 名工作人員），並負責組織行政、活動紀錄、招募與資料管理。",
-        e4Title: "僑務委員會「臺灣青年海外搭僑計畫」（加拿大溫哥華組）",
-        e4Desc: "深入台加雙邊經貿與海外僑界交流，拓展國際視野與跨團隊協作經驗。",
-        e5Title: "美國交換學生（1年）、西班牙自助規劃 & 社科量化分析",
-        e5Desc: "獨立適應海外環境並參與 MUN、童軍交流；大學期間亦運用 SPSS、Tableau 與 GeoDa 進行社科與地緣資料視覺化。",
-        offTitle: "工作之外的我",
-        offBody: "在課業、專案與教學之外，我喜歡唱歌（曾參與合唱團與校園演出）、看音樂劇（特別喜歡《Hamilton》），也很享受和家人朋友看恐怖片。平常對不同文化與語言充滿好奇，曾自主存錢完成西班牙自助旅行，也是個標準的「貓派」。歡迎任何跨領域或國際交流的討論！"
+        e2Desc: "依學生語言程度與學習需求擬訂教學計畫，透過情境對話、互動練習與自製教材引導學習，也培養站在不同對象角度思考與表達的能力。",
+        e3Title: "NTNU 國際青年服務隊副隊長｜東亞系學會秘書",
+        e3Desc: "擔任國際文化節攤位組總籌（協調約 64 名工作人員），並參與社團與系學會之組織行政、活動紀錄、招募及資料管理。",
+        e4Title: "僑務委員會「臺灣青年海外搭僑計畫」（加拿大溫哥華）",
+        e4Desc: "參與加拿大溫哥華組交流，深入了解台加雙邊經貿與僑界運作，拓展跨文化公共事務視野。",
+        e5Title: "美國交換學生（1年）、西班牙自助旅行 & 社科量化分析",
+        e5Desc: "高中赴美交換一年並自主存錢完成西班牙自助旅行，培養獨立解決問題的能力；大學期間也使用 SPSS、Tableau 與 GeoDa 進行社會科學與地緣資料視覺化。",
+        toolsTitle: "工具、語言與興趣",
+        btnCopyFooter: "複製這份名片網址分享"
       },
       en: {
-        topBrand: "Claire Gan (干宜恩) · Digital Card",
-        btnPortfolio: "Portfolio",
-        btnShare: "Share Link",
-        btnPrint: "Print / PDF",
+        topBrand: "Claire Gan (干宜恩)",
+        btnShare: "Share",
+        btnPrint: "Print",
         schoolPill: "NTNU East Asian Studies · TCFL Minor",
         roleTitle: "Project Coordinator & Cross-Cultural Translator · Data & Events",
         tagline: "Organizing complex information into clear narratives, and aligning teams to turn ideas into reality.",
-        backTitle: "Core Strengths & Capabilities",
-        p1Key: "Project Coordination",
-        p1Desc: "Led campus-wide events coordinating ~64 staff, managing timelines, logistics & on-site execution",
-        p2Key: "Visual & Data Sync",
-        p2Desc: "Using Tableau, SPSS, Canva & AI workflows to turn datasets and curricula into clear visuals",
-        p3Key: "Global Collaboration",
-        p3Desc: "1-year U.S. exchange, University of Glasgow sustainability program & Vancouver bridging cohort",
-        linkPortfolio: "Canva Portfolio",
-        aboutTitle: "About & Positioning",
-        aboutBody: "I'm Yi-En Gan (Claire, or C), a junior in East Asian Studies minoring in Teaching Chinese as a Foreign Language at NTNU. With hands-on experience in cross-cultural programs, large-scale event coordination, student organization administration, and curriculum design, I aim to bridge humanities perspectives with practical project execution.",
+        btnPortfolio: "View Portfolio ↗",
+        aboutTitle: "About Me",
+        aboutBody: "Hi, I'm Yi-En Gan (Claire, or simply C), a junior in East Asian Studies minoring in Teaching Chinese as a Foreign Language at NTNU. From global exchanges and campus-wide event coordination to Mandarin tutoring, I thrive as a bridge who turns complex needs and data into clear, actionable collaboration.",
         stat1Num: "~64 Staff",
-        stat1Lbl: "Cross-team event coordination scale",
+        stat1Lbl: "Event coordination scale",
         stat2Lbl: "Fluent English · Global exchanges",
         stat3Num: "1–2 Yrs",
-        stat3Lbl: "Mandarin & K-6 tutoring / curriculum",
-        pfTitle: "Personal Portfolio (Canva)",
-        pfSub: "Project proposals, visual presentations & design integration",
-        pfBtn: "View Portfolio ↗",
-        toolsTitle: "Toolkit & Languages",
-        expTitle: "Leadership, Projects & Global Experience",
+        stat3Lbl: "Mandarin tutoring & curricula",
+        photoTitle: "NTNU International Cultural Festival Team",
+        photoDesc: "As Vice Captain of NTNU International Youth and Booth Coordinator, collaborated with ~64 staff from planning to live execution.",
+        strengthTitle: "How I Add Value",
+        p1Key: "Project Coordination",
+        p1Desc: "Hands-on experience running campus events and student org operations—timelines, logistics, and on-site execution.",
+        p2Key: "Visual & Data Sync",
+        p2Desc: "Turning quantitative datasets and teaching materials into intuitive slides and charts with Tableau, SPSS, Canva & AI.",
+        p3Key: "Global Collaboration",
+        p3Desc: "1-year U.S. exchange, University of Glasgow leadership program, and Vancouver bridging cohort experience.",
+        expTitle: "Experiences (Tap to expand)",
         e1Title: "University of Glasgow | Sustainable Development Leadership Program",
-        e1Desc: "Represented NTNU in the UK, collaborating across cultures to research issues and draft project proposals.",
+        e1Desc: "Represented NTNU in the UK, collaborating with international peers to analyze global issues and deliver project proposals.",
         e2Title: "Mandarin (International/HS) & Elementary All-Subject Tutor",
-        e2Desc: "Designed tailored lesson plans, situational dialogues, and teaching materials for diverse learners.",
-        e3Title: "Vice Captain, NTNU International Youth | Secretary, Dept. Student Assoc.",
-        e3Desc: "Head coordinator for Cultural Festival booths (~64 staff); managed admin records, recruitment & logistics.",
+        e2Desc: "Designed tailored lesson plans, situational dialogues, and learning materials for diverse students.",
+        e3Title: "Vice Captain, NTNU International Youth | Secretary, Dept. Assoc.",
+        e3Desc: "Coordinated ~64 staff for the International Cultural Festival; managed admin records, recruitment & logistics.",
         e4Title: "OCAC Taiwan Youth Overseas Bridging Program (Vancouver)",
-        e4Desc: "Explored Taiwan-Canada bilateral economic ties and engaged with overseas community leaders.",
-        e5Title: "U.S. High School Exchange (1 yr), Solo Spain Planning & Quant Research",
-        e5Desc: "Experienced in MUN and international scouting; skilled in SPSS, Tableau, and GeoDa social data visuals.",
-        offTitle: "Beyond Work",
-        offBody: "Outside academics and projects, I love singing (choir & campus performances), musicals (especially Hamilton), and watching horror movies with friends. Naturally curious about cultures and languages—I once saved up to plan a solo trip to Spain, and I'm a proud cat person!"
+        e4Desc: "Explored Taiwan-Canada bilateral ties and engaged with overseas community leaders in Vancouver.",
+        e5Title: "U.S. Exchange (1 yr), Solo Spain Trip & Quantitative Research",
+        e5Desc: "Built independence abroad and in MUN/scouting; created social science & GIS visuals with SPSS, Tableau, and GeoDa.",
+        toolsTitle: "Toolkit, Languages & Off-Duty",
+        btnCopyFooter: "Copy Card Link to Share"
       }
     };
 
@@ -982,10 +867,11 @@
     }
 
     async function shareCard() {
+      const cleanUrl = window.location.origin + window.location.pathname;
       const shareData = {
         title: "干宜恩 Claire Gan (C)｜個人數位名片",
         text: "專案協調與跨文化轉譯｜數據視覺化・活動統籌",
-        url: window.location.href
+        url: cleanUrl
       };
       if (navigator.share) {
         try {
@@ -996,10 +882,10 @@
         }
       }
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(cleanUrl);
         showToast(currentLang === "zh" ? "已複製名片網址" : "Link copied to clipboard");
       } catch {
-        showToast(window.location.href);
+        showToast(cleanUrl);
       }
     }
 
