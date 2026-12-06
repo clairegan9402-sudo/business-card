@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>干宜恩 C｜個人名片</title>
+  <meta name="description" content="干宜恩（C）｜數據轉譯與流程整合者・AI 協作推進" />
+  <style>
+    :root {
+      --navy: #1f2238;
+      --navy-deep: #161829;
+      --gold: #c9a86a;
+      --gold-soft: rgba(201, 168, 106, 0.28);
+      --ivory: #f8f7f3;
+      --ink: #242636;
+      --muted: #666a7d;
+      --card-w: 90mm;
+      --card-h: 54mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #eceae4;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 16px;
+      gap: 28px;
+    }
+
+    .stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .side-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 450px;
+      min-height: 270px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 18px 40px -14px rgba(22, 24, 41, 0.28),
+        0 4px 12px rgba(22, 24, 41, 0.08);
+    }
+
+    /* 正面 */
+    .card-front {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #f4f2ec;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .front-bg-mark {
+      position: absolute;
+      right: -28px;
+      top: -22px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .front-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .front-main {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .name-zh {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+    }
+
+    .name-nick {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      padding: 2px 9px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+    }
+
+    .role-title {
+      margin-top: 7px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #d8d9e2;
+      letter-spacing: 0.08em;
+    }
+
+    .front-bottom {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(201, 168, 106, 0.25);
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .tagline {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #e4decb;
+      letter-spacing: 0.03em;
+    }
+
+    .accent-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-bottom: 4px;
+    }
+
+    /* 背面 */
+    .card-back {
+      background: var(--ivory);
+      color: var(--ink);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid rgba(31, 34, 56, 0.08);
+    }
+
+    .card-back::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--gold) 100%);
+    }
+
+    .back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(31, 34, 56, 0.1);
+      padding-bottom: 8px;
+    }
+
+    .back-header-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+
+    .back-header-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .pillar-key {
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pillar-desc {
+      color: #46495c;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 10px;
+      color: var(--navy);
+      background: rgba(31, 34, 56, 0.06);
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      border-top: 1px solid rgba(31, 34, 56, 0.1);
+      padding-top: 9px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .contact-label {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 10px;
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-print {
+      background: rgba(31, 34, 56, 0.08);
+      color: var(--navy);
+      border: 1px solid rgba(31, 34, 56, 0.14);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    @media (max-width: 460px) {
+      .card-front,
+      .card-back {
+        padding: 22px 20px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar-item {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        gap: 12mm;
+      }
+      .side-label,
+      .footer-actions {
+        display: none;
+      }
+      .stage {
+        gap: 10mm;
+      }
+      .card-wrapper {
+        max-width: var(--card-w);
+      }
+      .card {
+        width: var(--card-w);
+        height: var(--card-h);
+        min-height: var(--card-h);
+        box-shadow: none;
+        border: 0.2mm solid #d8d5cc;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- 正面 -->
+    <div class="card-wrapper">
+      <div class="side-label">Front · 正面</div>
+      <div class="card card-front">
+        <svg class="front-bg-mark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="100,14 174,57 174,143 100,186 26,143 26,57" stroke="#C9A86A" stroke-width="1.2"/>
+          <polygon points="100,38 153,69 153,131 100,162 47,131 47,69" stroke="#C9A86A" stroke-width="1"/>
+          <polygon points="100,62 132,81 132,119 100,138 68,119 68,81" stroke="#C9A86A" stroke-width="0.9"/>
+          <line x1="100" y1="14" x2="100" y2="186" stroke="#C9A86A" stroke-width="0.7"/>
+          <line x1="26" y1="57" x2="174" y2="143" stroke="#C9A86A" stroke-width="0.7"/>
+          <line x1="174" y1="57" x2="26" y2="143" stroke="#C9A86A" stroke-width="0.7"/>
+        </svg>
+
+        <div class="front-top">
+          <span class="brand-tag">DATA · WORKFLOW · ALIGNMENT</span>
+        </div>
+
+        <div class="front-main">
+          <div class="name-row">
+            <span class="name-zh">干宜恩</span>
+            <span class="name-nick">C</span>
+          </div>
+          <div class="role-title">數據轉譯與流程整合者｜AI 協作推進</div>
+        </div>
+
+        <div class="front-bottom">
+          <div class="tagline">
+            將複雜數據轉譯為清晰敘事，以穩健結構串聯團隊共識。
+          </div>
+          <div class="accent-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 背面 -->
+    <div class="card-wrapper">
+      <div class="side-label">Back · 背面</div>
+      <div class="card card-back">
+        <div class="back-header">
+          <span class="back-header-title">核心專長與協作方式</span>
+          <span class="back-header-sub">C / 干宜恩</span>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-item">
+            <span class="pillar-key">數據敘事視覺</span>
+            <span class="pillar-desc">萃取關鍵脈絡與指標，將資訊轉化為直覺決策圖表</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-key">AI 流程優化</span>
+            <span class="pillar-desc">運用 AI 輔助比對與梳理標準，嚴謹把關執行細節</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-key">跨界溝通推進</span>
+            <span class="pillar-desc">重視透明分工與深度傾聽，穩健銜接團隊從構想到落地</span>
+          </div>
+        </div>
+
+        <div class="tags-row">
+          <span class="tag">#數據視覺化</span>
+          <span class="tag">#AI工作流</span>
+          <span class="tag">#流程梳理把關</span>
+          <span class="tag">#團隊協作推進</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">L</span>
+            <span>Taipei, Taiwan</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">E</span>
+            <span>歡迎站內私訊交流</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn-print" onclick="window.print()">列印 / 儲存 PDF</button>
+  </div>
+</body>
+</html>
