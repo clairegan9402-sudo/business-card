@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>干宜恩 Claire Gan (C)｜個人數位名片</title>
-  <meta name="description" content="干宜恩 Claire Gan（C）｜國立臺灣師範大學東亞學系｜跨文化轉譯、數據視覺化與流程整合" />
+  <meta name="description" content="干宜恩 Claire Gan（C）｜國立臺灣師範大學東亞學系・輔修華語文教學系｜跨文化溝通、專案協調、數據視覺化與流程整合" />
   <meta property="og:title" content="干宜恩 Claire Gan (C)｜個人數位名片" />
   <meta property="og:description" content="把複雜的資訊說成好懂的故事，用有條理的溝通串聯每一次協作。" />
   <meta property="og:type" content="website" />
@@ -54,7 +54,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(10px);
       padding: 12px 18px;
       border-radius: 14px;
@@ -121,6 +121,17 @@
       background: #2b304d;
     }
 
+    .btn-gold {
+      background: rgba(200, 164, 100, 0.16);
+      border-color: rgba(200, 164, 100, 0.45);
+      color: #5b451c;
+    }
+
+    .btn-gold:hover {
+      background: rgba(200, 164, 100, 0.28);
+      border-color: var(--gold);
+    }
+
     /* 名片主視覺區 */
     .cards-section {
       display: flex;
@@ -152,7 +163,7 @@
 
     .card {
       width: 100%;
-      min-height: 268px;
+      min-height: 274px;
       border-radius: 14px;
       position: relative;
       overflow: hidden;
@@ -185,13 +196,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       position: relative;
       z-index: 1;
     }
 
     .brand-tag {
       font-size: 10px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       color: var(--gold);
       text-transform: uppercase;
       font-weight: 500;
@@ -203,13 +215,13 @@
       background: rgba(255, 255, 255, 0.08);
       padding: 3px 10px;
       border-radius: 999px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .front-main {
       position: relative;
       z-index: 1;
-      margin: 18px 0;
+      margin: 16px 0;
     }
 
     .name-row {
@@ -246,7 +258,7 @@
       margin-top: 8px;
       font-size: 13px;
       color: #dcdde8;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .front-bottom {
@@ -279,11 +291,11 @@
     .card-back {
       background: var(--ivory);
       color: var(--ink);
-      padding: 24px 26px 22px 28px;
+      padding: 23px 26px 21px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 11px;
       border: 1px solid var(--border);
     }
 
@@ -302,7 +314,7 @@
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 7px;
     }
 
     .back-header-title {
@@ -320,7 +332,7 @@
     .pillars {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pillar-item {
@@ -352,7 +364,7 @@
       font-size: 10.5px;
       color: var(--navy);
       background: rgba(28, 31, 51, 0.06);
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 5px;
     }
 
@@ -361,7 +373,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px 12px;
       border-top: 1px solid var(--border);
-      padding-top: 10px;
+      padding-top: 9px;
       font-size: 11px;
       color: var(--muted);
     }
@@ -393,7 +405,7 @@
       flex-shrink: 0;
     }
 
-    /* 延伸介紹區（網頁版名片亮點） */
+    /* 延伸介紹區 */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -438,6 +450,33 @@
       line-height: 1.75;
     }
 
+    .highlight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #f7f5f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid rgba(28, 31, 51, 0.06);
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .chip-group {
       display: flex;
       flex-wrap: wrap;
@@ -469,7 +508,7 @@
 
     .exp-item {
       display: grid;
-      grid-template-columns: 74px 1fr;
+      grid-template-columns: 82px 1fr;
       gap: 12px;
       align-items: baseline;
       padding-bottom: 10px;
@@ -485,7 +524,7 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--gold);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .exp-body h3 {
@@ -498,6 +537,30 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .portfolio-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(28, 31, 51, 0.04) 0%, rgba(200, 164, 100, 0.1) 100%);
+      border: 1px solid rgba(200, 164, 100, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .portfolio-info strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--navy);
+    }
+
+    .portfolio-info span {
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
     .offduty-note {
@@ -538,6 +601,9 @@
     @media (max-width: 760px) {
       .col-7, .col-5, .col-6 {
         grid-column: span 12;
+      }
+      .highlight-stats {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -596,6 +662,7 @@
         <span data-i18n="topBrand">干宜恩 Claire Gan｜數位名片</span>
       </div>
       <div class="actions">
+        <a class="btn btn-gold" href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="btnPortfolio">查看個人作品集</a>
         <button class="btn" id="langToggle" type="button" onclick="toggleLang()">EN / 中文</button>
         <button class="btn btn-primary" type="button" onclick="shareCard()" data-i18n="btnShare">分享名片連結</button>
         <button class="btn" type="button" onclick="window.print()" data-i18n="btnPrint">列印 / PDF</button>
@@ -619,8 +686,8 @@
             </svg>
 
             <div class="front-top">
-              <span class="brand-tag">CROSS-CULTURAL · DATA · WORKFLOW</span>
-              <span class="school-pill" data-i18n="schoolPill">NTNU 東亞學系</span>
+              <span class="brand-tag">PROJECT · CROSS-CULTURAL · DATA</span>
+              <span class="school-pill" data-i18n="schoolPill">NTNU 東亞學系｜輔修華語教學</span>
             </div>
 
             <div class="front-main">
@@ -629,12 +696,12 @@
                 <span class="name-en">Claire Gan</span>
                 <span class="name-nick">C</span>
               </div>
-              <div class="role-title" data-i18n="roleTitle">跨文化轉譯者｜數據視覺化與流程整合</div>
+              <div class="role-title" data-i18n="roleTitle">專案協調與跨文化轉譯｜數據視覺化・活動統籌</div>
             </div>
 
             <div class="front-bottom">
               <div class="tagline" data-i18n="tagline">
-                把複雜的資訊說成好懂的故事，用有條理的溝通串聯每一次協作。
+                把複雜的資訊整理成好懂的語言，用有條理的協作讓團隊想法穩定落地。
               </div>
               <div class="accent-dot"></div>
             </div>
@@ -646,33 +713,41 @@
           <div class="side-label">Back · 背面</div>
           <div class="card card-back">
             <div class="back-header">
-              <span class="back-header-title" data-i18n="backTitle">核心專長與協作風格</span>
+              <span class="back-header-title" data-i18n="backTitle">核心專長與協作優勢</span>
               <span class="back-header-sub">Claire / 干宜恩</span>
             </div>
 
             <div class="pillars">
               <div class="pillar-item">
-                <span class="pillar-key" data-i18n="p1Key">數據敘事視覺</span>
-                <span class="pillar-desc" data-i18n="p1Desc">運用 Tableau、SPSS 與 Excel 萃取脈絡，將社科與專案資料化為直覺圖表</span>
+                <span class="pillar-key" data-i18n="p1Key">專案協調統籌</span>
+                <span class="pillar-desc" data-i18n="p1Desc">具校／系級活動總籌與約 64 人團隊協調經驗，掌握細流、進度與現場應變</span>
               </div>
               <div class="pillar-item">
-                <span class="pillar-key" data-i18n="p2Key">AI 流程把關</span>
-                <span class="pillar-desc" data-i18n="p2Desc">結合 AI 工具梳理標準、比對缺漏，在執行細節上嚴謹把關</span>
+                <span class="pillar-key" data-i18n="p2Key">資訊簡報轉譯</span>
+                <span class="pillar-desc" data-i18n="p2Desc">結合 Tableau、SPSS、Canva 與 AI 工具，將數據與教材梳理為直覺視覺敘事</span>
               </div>
               <div class="pillar-item">
-                <span class="pillar-key" data-i18n="p3Key">跨界溝通推進</span>
-                <span class="pillar-desc" data-i18n="p3Desc">具備雙語與跨文化協作經驗，重視透明分工與細膩傾聽</span>
+                <span class="pillar-key" data-i18n="p3Key">跨文化溝通力</span>
+                <span class="pillar-desc" data-i18n="p3Desc">美國交換、英國格拉斯哥大學永續領導計畫與加拿大搭僑交流實戰</span>
               </div>
             </div>
 
             <div class="tags-row">
-              <span class="tag">#Tableau視覺化</span>
-              <span class="tag">#社科量化分析</span>
-              <span class="tag">#AI工作流</span>
-              <span class="tag">#跨文化協作</span>
+              <span class="tag">#專案整合管理</span>
+              <span class="tag">#活動規劃與執行</span>
+              <span class="tag">#簡報視覺與數據</span>
+              <span class="tag">#華語教學設計</span>
             </div>
 
             <div class="contact-grid">
+              <div class="contact-item">
+                <span class="contact-label">E</span>
+                <a href="mailto:clairegan9402@gmail.com">clairegan9402@gmail.com</a>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">P</span>
+                <a href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="linkPortfolio">Canva 個人作品集</a>
+              </div>
               <div class="contact-item">
                 <span class="contact-label">G</span>
                 <a href="https://github.com/clairegan9402-sudo" target="_blank" rel="noopener">github.com/clairegan9402-sudo</a>
@@ -692,62 +767,93 @@
       <div class="panel col-7">
         <div class="panel-title">
           <span data-i18n="aboutTitle">關於我與協作定位</span>
-          <span class="en-sub">Profile &amp; Work Style</span>
+          <span class="en-sub">Profile &amp; Strengths</span>
         </div>
         <p class="about-text" data-i18n="aboutBody">
-          我是干宜恩（Claire，也常簡稱 C），目前就讀於國立臺灣師範大學東亞學系，平時關注東亞政經、國際關係與社會科學研究方法。在團隊中常扮演「轉譯與整合者」的角色：一方面能透過數據工具與圖表把繁雜資料視覺化，另一方面也習慣梳理活動細流與標準，讓跨文化、跨背景的夥伴都能在清楚安心的節奏中一起推進目標。
+          我是干宜恩（Claire，也常簡稱 C），目前就讀於國立臺灣師範大學東亞學系大三，輔修華語文教學系。具備跨文化交流、大型活動統籌、組織行政與教學教材設計經驗，期待將人文與區域研究背景延伸至專案管理與產業實務，站在不同對象的角度思考，把資訊整理成清楚、實際可用的內容。
         </p>
+
+        <div class="highlight-stats">
+          <div class="stat-box">
+            <div class="stat-num" data-i18n="stat1Num">約 64 人</div>
+            <div class="stat-label" data-i18n="stat1Lbl">校／系級活動總籌協調規模</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">TOEIC 880</div>
+            <div class="stat-label" data-i18n="stat2Lbl">英文聽說讀寫精通・海外交流</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-i18n="stat3Num">1–2 年</div>
+            <div class="stat-label" data-i18n="stat3Lbl">華語與全科教學・教材設計</div>
+          </div>
+        </div>
+
+        <div class="portfolio-box">
+          <div class="portfolio-info">
+            <strong data-i18n="pfTitle">個人視覺作品集（Canva）</strong>
+            <span data-i18n="pfSub">收錄專案企劃、視覺簡報與設計整合實作</span>
+          </div>
+          <a class="btn btn-primary" href="https://canva.link/uljeft5lf0fut0f" target="_blank" rel="noopener" data-i18n="pfBtn">開啟作品集 ↗</a>
+        </div>
       </div>
 
       <div class="panel col-5">
         <div class="panel-title">
-          <span data-i18n="toolsTitle">工具與語言能力</span>
+          <span data-i18n="toolsTitle">專長工具與語言能力</span>
           <span class="en-sub">Toolkit &amp; Languages</span>
         </div>
         <div class="chip-group">
-          <span class="chip highlight">Tableau Public</span>
-          <span class="chip highlight">SPSS / Stata</span>
-          <span class="chip">GeoDa 空間視覺化</span>
-          <span class="chip">Excel 樞紐與報表</span>
-          <span class="chip">AI 工作流協作</span>
-          <span class="chip">中文（華語輔導）</span>
-          <span class="chip">English（TOEIC 880）</span>
-          <span class="chip">日本語・Español 學習中</span>
+          <span class="chip highlight">PowerPoint / Canva</span>
+          <span class="chip highlight">專案時間與進度控管</span>
+          <span class="chip highlight">活動企劃與現場應變</span>
+          <span class="chip">Tableau Public</span>
+          <span class="chip">SPSS / GeoDa / Excel</span>
+          <span class="chip">AI 工作流與簡報梳理</span>
+          <span class="chip">華語教材設計與教學</span>
+          <span class="chip">English（精通 / TOEIC 880）</span>
+          <span class="chip">Español・日本語（進修中）</span>
         </div>
       </div>
 
       <div class="panel col-7">
         <div class="panel-title">
-          <span data-i18n="expTitle">國際交流與實務經歷</span>
-          <span class="en-sub">Selected Highlights</span>
+          <span data-i18n="expTitle">領導、專案與國際交流經歷</span>
+          <span class="en-sub">Experiences</span>
         </div>
         <div class="exp-list">
           <div class="exp-item">
+            <div class="exp-year">2026</div>
+            <div class="exp-body">
+              <h3 data-i18n="e1Title">英國格拉斯哥大學｜永續發展領導計畫</h3>
+              <p data-i18n="e1Desc">代表臺師大赴英參與營隊，與不同文化背景學員討論國際議題、發想解方並完成企劃書。</p>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-year">2025/4 –</div>
+            <div class="exp-body">
+              <h3 data-i18n="e2Title">華語文（外籍生／高中生）與國小全科家教</h3>
+              <p data-i18n="e2Desc">依學生程度擬訂教學計畫、設計教材與情境對話教具，培養學習習慣與跨文化表達力。</p>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-year">2024 –</div>
+            <div class="exp-body">
+              <h3 data-i18n="e3Title">NTNU 國際青年服務隊副隊長｜東亞學系學會秘書</h3>
+              <p data-i18n="e3Desc">擔任國際文化節攤位組總籌（協調約 64 名工作人員），並負責組織行政、活動紀錄、招募與資料管理。</p>
+            </div>
+          </div>
+          <div class="exp-item">
             <div class="exp-year">2025</div>
             <div class="exp-body">
-              <h3 data-i18n="e1Title">僑務委員會「臺灣青年海外搭僑計畫」</h3>
-              <p data-i18n="e1Desc">加拿大溫哥華組學員｜參與台加雙邊經貿與海外僑界交流，累積跨文化溝通與公共事務視角。</p>
+              <h3 data-i18n="e4Title">僑務委員會「臺灣青年海外搭僑計畫」（加拿大溫哥華組）</h3>
+              <p data-i18n="e4Desc">深入台加雙邊經貿與海外僑界交流，拓展國際視野與跨團隊協作經驗。</p>
             </div>
           </div>
           <div class="exp-item">
-            <div class="exp-year">2024 –</div>
+            <div class="exp-year">2020 – 2024</div>
             <div class="exp-body">
-              <h3 data-i18n="e2Title">NTNU 國際青年服務隊（International Youth）</h3>
-              <p data-i18n="e2Desc">參與國際文化節、迎新籌備與境外生交流，協助外籍學生適應台灣校園與文化互動。</p>
-            </div>
-          </div>
-          <div class="exp-item">
-            <div class="exp-year">2024 –</div>
-            <div class="exp-body">
-              <h3 data-i18n="e3Title">社會科學量化分析與空間視覺化專題</h3>
-              <p data-i18n="e3Desc">運用東亞民主動態調查（SPSS）、行政區人口 SHP 圖資與台海動態資料進行整理與圖表呈現。</p>
-            </div>
-          </div>
-          <div class="exp-item">
-            <div class="exp-year">2020 – 2023</div>
-            <div class="exp-body">
-              <h3 data-i18n="e4Title">美國交換學生計畫、模擬聯合國（MUN）與國際童軍交流</h3>
-              <p data-i18n="e4Desc">曾赴美交換一年並參與 HSNUMUN 及台美／馬來西亞／日本等國際交流接待活動。</p>
+              <h3 data-i18n="e5Title">美國交換學生（1年）、西班牙自助規劃 &amp; 社科量化分析</h3>
+              <p data-i18n="e5Desc">獨立適應海外環境並參與 MUN、童軍交流；大學期間亦運用 SPSS、Tableau 與 GeoDa 進行社科與地緣資料視覺化。</p>
             </div>
           </div>
         </div>
@@ -759,11 +865,12 @@
           <span class="en-sub">Off-Duty</span>
         </div>
         <p class="offduty-note" data-i18n="offBody">
-          除了研究資料與規劃流程，私下的我喜歡唱歌（曾參與合唱團與校園演出）、看音樂劇（特別喜歡《Hamilton》），也很享受和家人朋友一起看恐怖片。另外——我是堅定的「貓派」，在各種文化與語言之間探索新事物，是我最開心的充電方式。
+          在課業、專案與教學之外，我喜歡唱歌（曾參與合唱團與校園演出）、看音樂劇（特別喜歡《Hamilton》），也很享受和家人朋友看恐怖片。平常對不同文化與語言充滿好奇，曾自主存錢完成西班牙自助旅行，也是個標準的「貓派」。歡迎任何跨領域或國際交流的討論！
         </p>
         <div class="chip-group" style="margin-top: 14px;">
           <span class="chip">音樂劇《Hamilton》</span>
           <span class="chip">合唱與歌唱</span>
+          <span class="chip">西班牙自助旅行</span>
           <span class="chip">恐怖電影同好</span>
           <span class="chip">貓派</span>
         </div>
@@ -771,7 +878,7 @@
     </section>
 
     <footer class="footer">
-      Claire Gan (干宜恩) · Digital Name Card · Hosted on GitHub Pages
+      Claire Gan (干宜恩) · Digital Name Card · clairegan9402@gmail.com
     </footer>
   </div>
 
@@ -781,61 +888,85 @@
     const i18n = {
       zh: {
         topBrand: "干宜恩 Claire Gan｜數位名片",
+        btnPortfolio: "查看個人作品集",
         btnShare: "分享名片連結",
         btnPrint: "列印 / PDF",
-        schoolPill: "NTNU 東亞學系",
-        roleTitle: "跨文化轉譯者｜數據視覺化與流程整合",
-        tagline: "把複雜的資訊說成好懂的故事，用有條理的溝通串聯每一次協作。",
-        backTitle: "核心專長與協作風格",
-        p1Key: "數據敘事視覺",
-        p1Desc: "運用 Tableau、SPSS 與 Excel 萃取脈絡，將社科與專案資料化為直覺圖表",
-        p2Key: "AI 流程把關",
-        p2Desc: "結合 AI 工具梳理標準、比對缺漏，在執行細節上嚴謹把關",
-        p3Key: "跨界溝通推進",
-        p3Desc: "具備雙語與跨文化協作經驗，重視透明分工與細膩傾聽",
+        schoolPill: "NTNU 東亞學系｜輔修華語教學",
+        roleTitle: "專案協調與跨文化轉譯｜數據視覺化・活動統籌",
+        tagline: "把複雜的資訊整理成好懂的語言，用有條理的協作讓團隊想法穩定落地。",
+        backTitle: "核心專長與協作優勢",
+        p1Key: "專案協調統籌",
+        p1Desc: "具校／系級活動總籌與約 64 人團隊協調經驗，掌握細流、進度與現場應變",
+        p2Key: "資訊簡報轉譯",
+        p2Desc: "結合 Tableau、SPSS、Canva 與 AI 工具，將數據與教材梳理為直覺視覺敘事",
+        p3Key: "跨文化溝通力",
+        p3Desc: "美國交換、英國格拉斯哥大學永續領導計畫與加拿大搭僑交流實戰",
+        linkPortfolio: "Canva 個人作品集",
         aboutTitle: "關於我與協作定位",
-        aboutBody: "我是干宜恩（Claire，也常簡稱 C），目前就讀於國立臺灣師範大學東亞學系，平時關注東亞政經、國際關係與社會科學研究方法。在團隊中常扮演「轉譯與整合者」的角色：一方面能透過數據工具與圖表把繁雜資料視覺化，另一方面也習慣梳理活動細流與標準，讓跨文化、跨背景的夥伴都能在清楚安心的節奏中一起推進目標。",
-        toolsTitle: "工具與語言能力",
-        expTitle: "國際交流與實務經歷",
-        e1Title: "僑務委員會「臺灣青年海外搭僑計畫」",
-        e1Desc: "加拿大溫哥華組學員｜參與台加雙邊經貿與海外僑界交流，累積跨文化溝通與公共事務視角。",
-        e2Title: "NTNU 國際青年服務隊（International Youth）",
-        e2Desc: "參與國際文化節、迎新籌備與境外生交流，協助外籍學生適應台灣校園與文化互動。",
-        e3Title: "社會科學量化分析與空間視覺化專題",
-        e3Desc: "運用東亞民主動態調查（SPSS）、行政區人口 SHP 圖資與台海動態資料進行整理與圖表呈現。",
-        e4Title: "美國交換學生計畫、模擬聯合國（MUN）與國際童軍交流",
-        e4Desc: "曾赴美交換一年並參與 HSNUMUN 及台美／馬來西亞／日本等國際交流接待活動。",
+        aboutBody: "我是干宜恩（Claire，也常簡稱 C），目前就讀於國立臺灣師範大學東亞學系大三，輔修華語文教學系。具備跨文化交流、大型活動統籌、組織行政與教學教材設計經驗，期待將人文與區域研究背景延伸至專案管理與產業實務，站在不同對象的角度思考，把資訊整理成清楚、實際可用的內容。",
+        stat1Num: "約 64 人",
+        stat1Lbl: "校／系級活動總籌協調規模",
+        stat2Lbl: "英文聽說讀寫精通・海外交流",
+        stat3Num: "1–2 年",
+        stat3Lbl: "華語與全科教學・教材設計",
+        pfTitle: "個人視覺作品集（Canva）",
+        pfSub: "收錄專案企劃、視覺簡報與設計整合實作",
+        pfBtn: "開啟作品集 ↗",
+        toolsTitle: "專長工具與語言能力",
+        expTitle: "領導、專案與國際交流經歷",
+        e1Title: "英國格拉斯哥大學｜永續發展領導計畫",
+        e1Desc: "代表臺師大赴英參與營隊，與不同文化背景學員討論國際議題、發想解方並完成企劃書。",
+        e2Title: "華語文（外籍生／高中生）與國小全科家教",
+        e2Desc: "依學生程度擬訂教學計畫、設計教材與情境對話教具，培養學習習慣與跨文化表達力。",
+        e3Title: "NTNU 國際青年服務隊副隊長｜東亞學系學會秘書",
+        e3Desc: "擔任國際文化節攤位組總籌（協調約 64 名工作人員），並負責組織行政、活動紀錄、招募與資料管理。",
+        e4Title: "僑務委員會「臺灣青年海外搭僑計畫」（加拿大溫哥華組）",
+        e4Desc: "深入台加雙邊經貿與海外僑界交流，拓展國際視野與跨團隊協作經驗。",
+        e5Title: "美國交換學生（1年）、西班牙自助規劃 & 社科量化分析",
+        e5Desc: "獨立適應海外環境並參與 MUN、童軍交流；大學期間亦運用 SPSS、Tableau 與 GeoDa 進行社科與地緣資料視覺化。",
         offTitle: "工作之外的我",
-        offBody: "除了研究資料與規劃流程，私下的我喜歡唱歌（曾參與合唱團與校園演出）、看音樂劇（特別喜歡《Hamilton》），也很享受和家人朋友一起看恐怖片。另外——我是堅定的「貓派」，在各種文化與語言之間探索新事物，是我最開心的充電方式。"
+        offBody: "在課業、專案與教學之外，我喜歡唱歌（曾參與合唱團與校園演出）、看音樂劇（特別喜歡《Hamilton》），也很享受和家人朋友看恐怖片。平常對不同文化與語言充滿好奇，曾自主存錢完成西班牙自助旅行，也是個標準的「貓派」。歡迎任何跨領域或國際交流的討論！"
       },
       en: {
         topBrand: "Claire Gan (干宜恩) · Digital Card",
+        btnPortfolio: "Portfolio",
         btnShare: "Share Link",
         btnPrint: "Print / PDF",
-        schoolPill: "NTNU East Asian Studies",
-        roleTitle: "Cross-Cultural Translator · Data Storytelling & Workflow",
-        tagline: "Turning complex data into clear narratives, and aligning teams with thoughtful structure.",
-        backTitle: "Core Strengths & Collaboration",
-        p1Key: "Data Visualization",
-        p1Desc: "Transforming social science & project datasets into clear visuals with Tableau, SPSS & Excel",
-        p2Key: "AI Workflow & QA",
-        p2Desc: "Structuring checklists and spotting gaps with AI-assisted workflows and attention to detail",
-        p3Key: "Cross-Cultural Sync",
-        p3Desc: "Bilingual collaboration experience grounded in transparent roles and empathetic listening",
-        aboutTitle: "About & Collaboration Style",
-        aboutBody: "I'm Yi-En Gan (Claire, or simply C), an East Asian Studies undergraduate at National Taiwan Normal University (NTNU) focusing on international relations and quantitative social research. In teams, I act as a translator and integrator—turning complex data into intuitive visuals while organizing clear workflows so people from diverse backgrounds can move forward smoothly together.",
+        schoolPill: "NTNU East Asian Studies · TCFL Minor",
+        roleTitle: "Project Coordinator & Cross-Cultural Translator · Data & Events",
+        tagline: "Organizing complex information into clear narratives, and aligning teams to turn ideas into reality.",
+        backTitle: "Core Strengths & Capabilities",
+        p1Key: "Project Coordination",
+        p1Desc: "Led campus-wide events coordinating ~64 staff, managing timelines, logistics & on-site execution",
+        p2Key: "Visual & Data Sync",
+        p2Desc: "Using Tableau, SPSS, Canva & AI workflows to turn datasets and curricula into clear visuals",
+        p3Key: "Global Collaboration",
+        p3Desc: "1-year U.S. exchange, University of Glasgow sustainability program & Vancouver bridging cohort",
+        linkPortfolio: "Canva Portfolio",
+        aboutTitle: "About & Positioning",
+        aboutBody: "I'm Yi-En Gan (Claire, or C), a junior in East Asian Studies minoring in Teaching Chinese as a Foreign Language at NTNU. With hands-on experience in cross-cultural programs, large-scale event coordination, student organization administration, and curriculum design, I aim to bridge humanities perspectives with practical project execution.",
+        stat1Num: "~64 Staff",
+        stat1Lbl: "Cross-team event coordination scale",
+        stat2Lbl: "Fluent English · Global exchanges",
+        stat3Num: "1–2 Yrs",
+        stat3Lbl: "Mandarin & K-6 tutoring / curriculum",
+        pfTitle: "Personal Portfolio (Canva)",
+        pfSub: "Project proposals, visual presentations & design integration",
+        pfBtn: "View Portfolio ↗",
         toolsTitle: "Toolkit & Languages",
-        expTitle: "International & Practical Highlights",
-        e1Title: "OCAC Taiwan Youth Overseas Bridging Program",
-        e1Desc: "Vancouver Cohort | Explored Taiwan-Canada bilateral ties and overseas community engagement.",
-        e2Title: "NTNU International Youth (IY)",
-        e2Desc: "Co-organized International Cultural Festivals and orientation events supporting international students.",
-        e3Title: "Quantitative Social Research & GIS Visuals",
-        e3Desc: "Worked with Asian Barometer (SPSS), demographic SHP shapefiles, and cross-strait datasets in Tableau.",
-        e4Title: "U.S. Exchange Student, MUN & International Scouting",
-        e4Desc: "Completed a 1-year U.S. high school exchange; participated in HSNUMUN and international youth exchanges.",
+        expTitle: "Leadership, Projects & Global Experience",
+        e1Title: "University of Glasgow | Sustainable Development Leadership Program",
+        e1Desc: "Represented NTNU in the UK, collaborating across cultures to research issues and draft project proposals.",
+        e2Title: "Mandarin (International/HS) & Elementary All-Subject Tutor",
+        e2Desc: "Designed tailored lesson plans, situational dialogues, and teaching materials for diverse learners.",
+        e3Title: "Vice Captain, NTNU International Youth | Secretary, Dept. Student Assoc.",
+        e3Desc: "Head coordinator for Cultural Festival booths (~64 staff); managed admin records, recruitment & logistics.",
+        e4Title: "OCAC Taiwan Youth Overseas Bridging Program (Vancouver)",
+        e4Desc: "Explored Taiwan-Canada bilateral economic ties and engaged with overseas community leaders.",
+        e5Title: "U.S. High School Exchange (1 yr), Solo Spain Planning & Quant Research",
+        e5Desc: "Experienced in MUN and international scouting; skilled in SPSS, Tableau, and GeoDa social data visuals.",
         offTitle: "Beyond Work",
-        offBody: "Outside data and workflows, I love singing (choir & campus performances), musicals (especially Hamilton), and watching horror movies with family and friends. Also—proud cat person, always curious about new languages and cultures."
+        offBody: "Outside academics and projects, I love singing (choir & campus performances), musicals (especially Hamilton), and watching horror movies with friends. Naturally curious about cultures and languages—I once saved up to plan a solo trip to Spain, and I'm a proud cat person!"
       }
     };
 
@@ -853,7 +984,7 @@
     async function shareCard() {
       const shareData = {
         title: "干宜恩 Claire Gan (C)｜個人數位名片",
-        text: "跨文化轉譯者｜數據視覺化與流程整合",
+        text: "專案協調與跨文化轉譯｜數據視覺化・活動統籌",
         url: window.location.href
       };
       if (navigator.share) {
